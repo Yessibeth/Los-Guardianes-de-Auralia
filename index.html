@@ -1,495 +1,879 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El corazón del bosque</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700;800&display=swap">
+
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
 <style>
-  /* Concepto: lector a pantalla completa, página sobre fondo negro cálido, controles mínimos abajo */
-  :root {
-    --bg: #0d0b0a;
-    --panel: #1a1512;
-    --line: #2e2722;
-    --fg: #f4ead7;
-    --muted: #ab9f8c;
-    --accent: #f0892b;
-    --accent-ink: #1a0e03;
-    --focus: #ffd37a;
-    --font-display: "Bangers", Impact, "Arial Narrow", sans-serif;
-    --font-ui: "Nunito", "Segoe UI", system-ui, sans-serif;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
+:root {
+    --ink: #151515;
+    --paper: #ffffff;
+    --yellow: #ffd23f;
+    --red: #e63946;
+    --blue: #2b7de9;
+    --orange: #ff8a1f;
+    --sky: #bfe3ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
-    min-height: 520px;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-ui);
-    font-size: 15px;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding-block: 0;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  button { font: inherit; color: inherit; }
-  button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-
-  .top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-block: 10px;
-  }
-  .titles { flex: 1; min-width: 0; }
-  .book {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    letter-spacing: 0.05em;
-    line-height: 1.05;
-    color: var(--fg);
-    margin: 0;
-  }
-  .where {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 0.85rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .count {
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .count b { color: var(--fg); }
-
-  .icon-btn {
-    min-width: 44px;
-    height: 44px;
-    padding: 0 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--panel);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 800;
-  }
-  .icon-btn:hover { border-color: var(--muted); }
-  .icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .icon-btn svg { width: 20px; height: 20px; flex: none; }
-
-  .stage {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #000;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-    touch-action: pan-y;
-    cursor: pointer;
-  }
-  .stage img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-  .stage.zoomed {
-    display: block;
-    overflow: auto;
-    cursor: zoom-out;
-    touch-action: pan-x pan-y pinch-zoom;
-  }
-  .stage.zoomed img {
-    width: 210%;
-    max-width: none;
-    height: auto;
-    object-fit: fill;
-  }
-  .hint {
-    position: absolute;
-    left: 50%;
-    bottom: 10px;
-    transform: translateX(-50%);
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(13, 11, 10, 0.82);
-    color: var(--fg);
-    font-size: 0.8rem;
+    color: var(--ink);
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
     font-weight: 700;
-    pointer-events: none;
-    transition: opacity 0.4s;
-    white-space: nowrap;
-  }
-  .hint.gone { opacity: 0; }
+    background-color: var(--yellow);
+    background-image: radial-gradient(rgba(230, 57, 70, .35) 2px, transparent 2.5px);
+    background-size: 16px 16px;
+}
 
-  .bottom {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-block: 12px;
-  }
-  .nav-btn {
-    width: 52px;
-    height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--panel);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .nav-btn svg { width: 24px; height: 24px; }
-  .nav-btn.next { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .nav-btn:disabled { opacity: 0.35; cursor: default; }
-  .slider-wrap { flex: 1; min-width: 0; }
-  #slider { width: 100%; margin: 0; accent-color: var(--accent); height: 28px; }
+.view {
+    display: none;
+    flex: 1;
+}
 
-  /* Índice de páginas */
-  .scrim {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 20;
+.view.active {
+    display: block;
+}
+
+/* ---------- CABECERA Y PIE ---------- */
+
+header {
+    padding: 12px 5%;
     display: flex;
-  }
-  .drawer {
-    width: min(380px, 100%);
-    height: 100%;
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    padding-left: env(safe-area-inset-left, 0px);
-  }
-  .drawer-head {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  .drawer-head h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: 0.05em;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    border-bottom: 5px solid var(--red);
+}
+
+.logo {
+    font-family: 'Bangers', cursive;
+    color: var(--yellow);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.back {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: #fff;
+    background: var(--red);
+    border: 3px solid #fff;
+    padding: 4px 14px;
+    transition: transform .15s;
+}
+
+.back:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.back[hidden] {
+    display: none;
+}
+
+footer {
+    background: var(--ink);
+    color: var(--yellow);
+    border-top: 5px solid var(--red);
+    padding: 20px 5%;
+    text-align: center;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+}
+
+/* ---------- BOTONES ---------- */
+
+.btn {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1.5px;
+    background: var(--orange);
+    color: var(--ink);
+    text-decoration: none;
+    text-align: center;
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn:focus-visible,
+.card:focus-visible,
+.thumb:focus-visible {
+    outline: 4px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    background: #e4e4e4;
+    color: #888;
+    border-style: dashed;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.btn-big   { font-size: 1.5rem; padding: 12px 26px; margin-top: 18px; }
+.btn-ctrl  { font-size: 1.3rem; padding: 8px 22px; box-shadow: 5px 5px 0 var(--ink); }
+.btn-blue  { background: var(--blue); color: #fff; }
+
+/* ---------- INICIO ---------- */
+
+.hero {
+    padding: 40px 5% 30px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    background: var(--paper);
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    padding: 30px;
+    transform: rotate(-1deg);
+}
+
+.tag {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    background: var(--blue);
+    color: #fff;
+    border: 3px solid var(--ink);
+    padding: 3px 12px;
+    letter-spacing: 1.5px;
+    transform: rotate(-2deg);
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-family: 'Bangers', cursive;
     font-weight: 400;
-  }
-  .pages {
-    list-style: none;
-    margin: 0;
-    padding: 8px 12px 16px;
-    overflow-y: auto;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 1;
+    margin: 10px 0 14px;
+    color: var(--red);
+    text-shadow: 3px 3px 0 var(--ink);
+    -webkit-text-stroke: 1px var(--ink);
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 0 6px;
+}
+
+.hero-art {
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    background: var(--sky);
+    transform: rotate(2deg);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.burst {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #fff;
+    background: var(--red);
+    border: 4px solid var(--ink);
+    padding: 8px 14px;
+    transform: rotate(8deg);
+    z-index: 2;
+}
+
+/* ---------- TÍTULOS DE SECCIÓN ---------- */
+
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 5% 70px;
+}
+
+.section-title {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    background: var(--ink);
+    color: var(--yellow);
+    padding: 6px 22px;
+    margin: 0 0 12px;
+    transform: rotate(-1.5deg);
+}
+
+.section-description {
+    display: table;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    padding: 8px 14px;
+    margin: 0 0 32px;
+}
+
+/* ---------- TARJETAS (temporadas y capítulos) ---------- */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.grid.chapters {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.card {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-  }
-  .page-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 8px;
-    text-align: left;
-    background: transparent;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .page-item:hover { background: rgba(255, 255, 255, 0.05); }
-  .page-item[aria-current="true"] { border-color: var(--accent); }
-  .page-item img {
-    width: 54px;
-    height: auto;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .2s;
+}
+
+.card:nth-child(odd)  { transform: rotate(-1deg); }
+.card:nth-child(even) { transform: rotate(1deg); }
+
+a.card:hover {
+    transform: rotate(0deg) translateY(-6px);
+}
+
+.poster {
+    position: relative;
     aspect-ratio: 3 / 4;
+    background-color: var(--sky);
+    background-image: radial-gradient(rgba(43, 125, 233, .45) 2px, transparent 2.5px);
+    background-size: 12px 12px;
+    border-bottom: 4px solid var(--ink);
+    overflow: hidden;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border-radius: 4px;
-    background: #000;
-    flex: none;
-  }
-  .page-item .kicker { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-  .page-item .name { display: block; font-weight: 700; margin-top: 2px; }
+    display: block;
+}
 
-  @media (max-width: 520px) {
-    .book { font-size: 1.3rem; }
-    .zoom-label { display: none; }
-    .hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hint { transition: none; }
-  }
+.number {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    color: #fff;
+    background: var(--red);
+    border: 3px solid var(--ink);
+    padding: 0 12px;
+    transform: rotate(-4deg);
+}
+
+.card-content {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-content h3 {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    font-size: 1.5rem;
+    margin: 6px 0;
+}
+
+.card-content p {
+    font-size: .95rem;
+    line-height: 1.45;
+    margin: 0 0 14px;
+    flex: 1;
+}
+
+.status {
+    align-self: flex-start;
+    font-size: .78rem;
+    padding: 3px 10px;
+    border: 3px solid var(--ink);
+}
+
+.available   { background: var(--blue); color: #fff; }
+.unavailable { background: #ddd; color: #444; }
+
+.card-btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    background: var(--orange);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.card-btn.disabled {
+    background: #e4e4e4;
+    color: #777;
+    box-shadow: none;
+    border-style: dashed;
+}
+
+/* ---------- LECTOR ---------- */
+
+.title-box {
+    text-align: center;
+    padding: 26px 5% 10px;
+}
+
+.title-box h2 {
+    display: inline-block;
+    margin: 0;
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    letter-spacing: 2px;
+    background: var(--ink);
+    color: var(--yellow);
+    padding: 6px 24px;
+    transform: rotate(-1.5deg);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 5%;
+}
+
+.counter {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 6px 18px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.reader {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 5% 20px;
+}
+
+.page {
+    background: var(--paper);
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--ink);
+    margin: 0 0 30px;
+    position: relative;
+    min-height: 200px;
+}
+
+.page img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.page .num {
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    color: #fff;
+    background: var(--red);
+    border: 3px solid var(--ink);
+    padding: 0 12px;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.error {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.error b {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    color: var(--red);
+    letter-spacing: 1px;
+}
+
+.thumbs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 5% 40px;
+}
+
+.thumb {
+    width: 64px;
+    height: 84px;
+    padding: 0;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .15s;
+}
+
+.thumb:hover {
+    transform: translateY(-4px);
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.thumb.active {
+    border-color: var(--red);
+    box-shadow: 3px 3px 0 var(--red);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-art { order: -1; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 650px) {
+    .logo { font-size: 1.1rem; }
+    .hero { padding: 28px 5% 20px; }
+    .hero-content { padding: 20px; }
+    .grid,
+    .grid.chapters { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card-content { padding: 10px; }
+    .card-content h3 { font-size: 1.2rem; }
+    .card-content p { font-size: .85rem; }
+    .card-btn { font-size: 1rem; }
+    .btn-ctrl { font-size: 1.1rem; padding: 8px 16px; }
+    .page { box-shadow: 6px 6px 0 var(--ink); }
+    .thumb { width: 52px; height: 68px; }
+}
+
+@media (max-width: 380px) {
+    .grid,
+    .grid.chapters { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
 </style>
+</head>
 
-<header class="top">
-  <button class="icon-btn" id="menu" type="button" aria-label="Abrir índice de páginas" aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
-  <div class="titles">
-    <h1 class="book">El corazón del bosque</h1>
-    <p class="where" id="where"></p>
-  </div>
-  <span class="count" aria-live="polite"><b id="cur">1</b> / <span id="total">7</span></span>
-  <button class="icon-btn" id="zoom" type="button" aria-pressed="false" aria-label="Acercar página">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
-    <span class="zoom-label">Acercar</span>
-  </button>
+<body>
+
+<header>
+    <a class="logo" href="#">EL CORAZÓN DEL BOSQUE</a>
+    <a class="back" id="btnBack" href="#" hidden>← Volver</a>
 </header>
 
-<main class="stage" id="stage">
-  <img id="page" alt="" decoding="async">
-  <div class="hint" id="hint">Toca los lados para pasar de página y el centro para acercar</div>
-</main>
+<!-- ============ VISTA 1: INICIO ============ -->
+<div class="view" id="vista-inicio">
 
-<footer class="bottom">
-  <button class="nav-btn" id="prev" type="button" aria-label="Página anterior">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-  </button>
-  <div class="slider-wrap">
-    <input id="slider" type="range" min="1" max="7" value="1" step="1" aria-label="Ir a la página">
-  </div>
-  <button class="nav-btn next" id="next" type="button" aria-label="Página siguiente">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-  </button>
-</footer>
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">Una historia de aventuras</span>
+            <h1>El corazón del bosque</h1>
+            <p>
+                En lo profundo de un bosque lleno de misterios,
+                diferentes vidas se cruzan, nacen amistades,
+                surgen peligros y secretos que cambiarán
+                el destino de todos.
+            </p>
+            <a href="#temporada1" class="btn btn-big">¡Leer temporada 1!</a>
+        </div>
 
-<div class="scrim" id="scrim" hidden>
-  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Índice de páginas">
-    <div class="drawer-head">
-      <h2>Páginas</h2>
-      <button class="icon-btn" id="close" type="button" aria-label="Cerrar índice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <ul class="pages" id="pages"></ul>
-  </aside>
+        <div class="hero-art">
+            <span class="burst">¡NUEVO!</span>
+            <img src="portadas/temporada1.jpg" alt="Portada de la temporada 1"
+                 onerror="this.style.display='none'">
+        </div>
+    </section>
+
+    <main class="wrap">
+        <h2 class="section-title">Las temporadas</h2>
+        <p class="section-description">
+            Explora las aventuras del corazón del bosque.
+            Siete temporadas, un universo de historias.
+        </p>
+        <section class="grid" id="listaTemporadas"></section>
+    </main>
 </div>
 
+<!-- ============ VISTA 2: CAPÍTULOS ============ -->
+<div class="view" id="vista-capitulos">
+    <main class="wrap">
+        <h2 class="section-title" id="tituloTemporada">Temporada 1</h2>
+        <p class="section-description">Elige un capítulo para empezar a leer.</p>
+        <section class="grid chapters" id="listaCapitulos"></section>
+    </main>
+</div>
+
+<!-- ============ VISTA 3: LECTOR ============ -->
+<div class="view" id="vista-lector">
+    <div class="title-box">
+        <h2 id="tituloCapitulo">Capítulo 1</h2>
+    </div>
+
+    <div class="controls">
+        <button class="btn btn-ctrl" id="prev" type="button">◀ Anterior</button>
+        <div class="counter" id="counter">Página 1 / 7</div>
+        <button class="btn btn-ctrl" id="next" type="button">Siguiente ▶</button>
+        <button class="btn btn-ctrl btn-blue" id="mode" type="button">Ver todo seguido</button>
+    </div>
+
+    <div class="reader" id="reader"></div>
+    <nav class="thumbs" id="thumbs" aria-label="Páginas"></nav>
+</div>
+
+<footer>
+    EL CORAZÓN DEL BOSQUE · UN UNIVERSO DE HISTORIAS
+</footer>
+
 <script>
-(function () {
-  var PAGES = [
-    { src: "pages/p1.jpg", thumb: "thumbs/t1.jpg", kicker: "Capítulo 1 · Escena 1", name: "La promesa en las llamas",
-      alt: "Capítulo 1, escena 1: una familia de zorros pasea por el bosque, huye de un incendio hacia una cueva y la pequeña Foxy queda sola dentro." },
-    { src: "pages/p2.jpg", thumb: "thumbs/t2.jpg", kicker: "Capítulo 1 · Escena 2", name: "Pequeños actos de valor",
-      alt: "Capítulo 1, escena 2: Foxy, ya crecida, salta troncos y descubre un nido con un polluelo demasiado alto para alcanzarlo." },
-    { src: "pages/p3.jpg", thumb: "thumbs/t3.jpg", kicker: "Origen", name: "El aprendiz del bosque",
-      alt: "El origen de Zetuki: de renacuajo aprende de su padre a seguir rastros y leer mapas, y promete cuidar cada vida del bosque." },
-    { src: "pages/p4.jpg", thumb: "thumbs/t4.jpg", kicker: "Capítulo 1 · Escena 3", name: "Un visitante de las estrellas",
-      alt: "Capítulo 1, escena 3: una nave se estrella en el bosque y Zetuki recibe a Gomi, que llega de otro mundo." },
-    { src: "pages/p5.jpg", thumb: "thumbs/t5.jpg", kicker: "Capítulo 1 · Escena 4", name: "Un ruido en el bosque",
-      alt: "Capítulo 1, escena 4: Zetuki y Gomi recorren el bosque y oyen un estruendo. Foxy cae de una escalera junto al nido." },
-    { src: "pages/p6.jpg", thumb: "thumbs/t6.jpg", kicker: "Capítulo 2 · Escena 1", name: "La fuga de Gomi",
-      alt: "Capítulo 2, escena 1: en Gomilandia, Gomi escucha al alcalde, toma la nave de sus padres y despega de noche." },
-    { src: "pages/p7.jpg", thumb: "thumbs/t7.jpg", kicker: "Capítulo 2 · Escena 2", name: "Lluvia de meteoritos",
-      alt: "Capítulo 2, escena 2: Gomi esquiva meteoritos en el espacio y su nave empieza a caer hacia un planeta desconocido." }
-  ];
-  var N = PAGES.length;
-  var idx = 0;
-  var zoomed = false;
+// =====================================================
+//  CONFIGURACIÓN: aquí editas tus temporadas y capítulos
+// =====================================================
 
-  var $ = function (id) { return document.getElementById(id); };
-  var img = $("page"), stage = $("stage"), where = $("where"), cur = $("cur"), total = $("total");
-  var slider = $("slider"), prev = $("prev"), next = $("next"), zoomBtn = $("zoom");
-  var scrim = $("scrim"), menu = $("menu"), closeBtn = $("close"), list = $("pages"), hint = $("hint");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var EXTENSION = '.jpg';
 
-  total.textContent = N;
-  slider.max = N;
+// Temporadas. Solo la 1 está disponible por ahora.
+var TEMPORADAS = [
+    { num: 1, disponible: true,  portada: 'portadas/temporada1.jpg',
+      texto: 'Descubre el comienzo de las aventuras que darán vida a este universo.' },
+    { num: 2, disponible: false, portada: 'portadas/temporada2.jpg',
+      texto: 'Una nueva aventura está siendo preparada. Pronto descubrirás lo que viene.' },
+    { num: 3, disponible: false, portada: 'portadas/temporada3.jpg',
+      texto: 'Nuevos acontecimientos esperan. Esta temporada aún está en construcción.' },
+    { num: 4, disponible: false, portada: 'portadas/temporada4.jpg',
+      texto: 'Estamos trabajando para traer una nueva parte de la historia.' },
+    { num: 5, disponible: false, portada: 'portadas/temporada5.jpg',
+      texto: 'Una historia que aún está por escribirse. Próximamente.' },
+    { num: 6, disponible: false, portada: 'portadas/temporada6.jpg',
+      texto: 'Los próximos capítulos de este universo están siendo desarrollados.' },
+    { num: 7, disponible: false, portada: 'portadas/temporada7.jpg',
+      texto: 'La última temporada de este universo. Aún estamos trabajando en ella.' }
+];
 
-  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+// Capítulos de cada temporada. "carpeta" tiene p1.jpg, p2.jpg... y "total" es el número de páginas.
+var CAPITULOS = {
+    1: [
+        { num: 1, titulo: 'Capítulo 1', descripcion: 'El comienzo de la aventura.',
+          portada: 'capitulos/p1.jpg', carpeta: 'capitulos/', total: 7 }
+    ]
+};
 
-  function preload(i) {
-    if (i < 0 || i >= N) return;
-    var im = new Image();
-    im.src = PAGES[i].src;
-  }
+// =====================================================
 
-  function setZoom(on) {
-    zoomed = on;
-    stage.classList.toggle("zoomed", on);
-    zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    zoomBtn.setAttribute("aria-label", on ? "Alejar página" : "Acercar página");
-    var label = zoomBtn.querySelector(".zoom-label");
-    if (label) label.textContent = on ? "Alejar" : "Acercar";
-    if (on) {
-      stage.scrollTop = 0;
-      stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
-    } else {
-      stage.scrollTop = 0;
-      stage.scrollLeft = 0;
+var vistas = {
+    inicio:    document.getElementById('vista-inicio'),
+    capitulos: document.getElementById('vista-capitulos'),
+    lector:    document.getElementById('vista-lector')
+};
+
+var btnBack = document.getElementById('btnBack');
+var reader  = document.getElementById('reader');
+var thumbs  = document.getElementById('thumbs');
+var counter = document.getElementById('counter');
+var btnPrev = document.getElementById('prev');
+var btnNext = document.getElementById('next');
+var btnMode = document.getElementById('mode');
+
+var capActual = null;   // capítulo que se está leyendo
+var temActual = 1;
+var pagina = 1;
+var modoTodo = false;
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function mostrar(nombre) {
+    for (var k in vistas) {
+        vistas[k].classList.toggle('active', k === nombre);
     }
-  }
+    window.scrollTo(0, 0);
+}
 
-  function show(i, dir) {
-    i = Math.max(0, Math.min(N - 1, i));
-    var changed = i !== idx;
-    idx = i;
-    var p = PAGES[idx];
-    img.src = p.src;
-    img.alt = p.alt;
-    where.textContent = p.kicker + " · " + p.name;
-    cur.textContent = idx + 1;
-    slider.value = idx + 1;
-    prev.disabled = idx === 0;
-    next.disabled = idx === N - 1;
-    if (zoomed) setZoom(false);
-    if (changed && !reduce && img.animate) {
-      img.animate(
-        [{ opacity: 0, transform: "translateX(" + ((dir || 1) * 28) + "px)" }, { opacity: 1, transform: "none" }],
-        { duration: 220, easing: "ease-out" }
-      );
-    }
-    preload(idx + 1);
-    preload(idx - 1);
-    var items = list.querySelectorAll(".page-item");
-    for (var k = 0; k < items.length; k++) {
-      if (k === idx) items[k].setAttribute("aria-current", "true");
-      else items[k].removeAttribute("aria-current");
-    }
-    safeSet("corazon-bosque-pagina", String(idx + 1));
-    var h = "#pagina-" + (idx + 1);
-    if (location.hash !== h) {
-      try { history.replaceState(null, "", h); } catch (e) { location.hash = h; }
-    }
-  }
+// ---------- INICIO ----------
 
-  function go(delta) { show(idx + delta, delta); }
+function dibujarTemporadas() {
+    var cont = document.getElementById('listaTemporadas');
+    cont.innerHTML = '';
 
-  function buildIndex() {
-    PAGES.forEach(function (p, i) {
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "page-item";
-      var t = document.createElement("img");
-      t.src = p.thumb;
-      t.alt = "";
-      t.width = 54;
-      t.height = 72;
-      var box = document.createElement("span");
-      var k = document.createElement("span");
-      k.className = "kicker";
-      k.textContent = p.kicker;
-      var n = document.createElement("span");
-      n.className = "name";
-      n.textContent = p.name;
-      box.appendChild(k);
-      box.appendChild(n);
-      b.appendChild(t);
-      b.appendChild(box);
-      b.addEventListener("click", function () {
-        var d = i >= idx ? 1 : -1;
-        closeIndex();
-        show(i, d);
-      });
-      li.appendChild(b);
-      list.appendChild(li);
+    TEMPORADAS.forEach(function (t) {
+        var el = document.createElement(t.disponible ? 'a' : 'article');
+        el.className = 'card';
+        if (t.disponible) el.href = '#temporada' + t.num;
+
+        el.innerHTML =
+            '<div class="poster">' +
+                '<img src="' + t.portada + '" alt="Portada de la temporada ' + t.num + '" onerror="this.style.display=\'none\'">' +
+                '<span class="number">' + pad(t.num) + '</span>' +
+            '</div>' +
+            '<div class="card-content">' +
+                '<span class="status ' + (t.disponible ? 'available">● DISPONIBLE' : 'unavailable">◉ EN DESARROLLO') + '</span>' +
+                '<h3>Temporada ' + t.num + '</h3>' +
+                '<p>' + t.texto + '</p>' +
+                '<span class="card-btn' + (t.disponible ? '' : ' disabled') + '">' +
+                    (t.disponible ? 'Ver capítulos' : 'No disponible') +
+                '</span>' +
+            '</div>';
+
+        cont.appendChild(el);
     });
-  }
+}
 
-  function openIndex() {
-    scrim.hidden = false;
-    menu.setAttribute("aria-expanded", "true");
-    var c = list.querySelector('[aria-current="true"]');
-    if (c) c.focus();
-  }
-  function closeIndex() {
-    scrim.hidden = true;
-    menu.setAttribute("aria-expanded", "false");
-    menu.focus();
-  }
+// ---------- CAPÍTULOS ----------
 
-  menu.addEventListener("click", openIndex);
-  closeBtn.addEventListener("click", closeIndex);
-  scrim.addEventListener("click", function (e) { if (e.target === scrim) closeIndex(); });
-  prev.addEventListener("click", function () { go(-1); });
-  next.addEventListener("click", function () { go(1); });
-  slider.addEventListener("input", function () {
-    var v = parseInt(slider.value, 10) - 1;
-    show(v, v >= idx ? 1 : -1);
-  });
-  zoomBtn.addEventListener("click", function () { setZoom(!zoomed); });
+function dibujarCapitulos(tem) {
+    temActual = tem;
+    document.getElementById('tituloTemporada').textContent = 'Temporada ' + tem;
 
-  stage.addEventListener("click", function (e) {
-    hint.classList.add("gone");
-    if (zoomed) { setZoom(false); return; }
-    var r = stage.getBoundingClientRect();
-    var x = (e.clientX - r.left) / r.width;
-    if (x < 0.3) go(-1);
-    else if (x > 0.7) go(1);
-    else setZoom(true);
-  });
+    var cont = document.getElementById('listaCapitulos');
+    cont.innerHTML = '';
 
-  var sx = 0, sy = 0, tracking = false;
-  stage.addEventListener("touchstart", function (e) {
-    if (zoomed || e.touches.length !== 1) { tracking = false; return; }
-    tracking = true;
-    sx = e.touches[0].clientX;
-    sy = e.touches[0].clientY;
-  }, { passive: true });
-  stage.addEventListener("touchend", function (e) {
-    if (!tracking) return;
-    tracking = false;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dy) < 70) {
-      hint.classList.add("gone");
-      go(dx < 0 ? 1 : -1);
+    (CAPITULOS[tem] || []).forEach(function (c) {
+        var a = document.createElement('a');
+        a.className = 'card';
+        a.href = '#cap' + tem + '-' + c.num;
+
+        a.innerHTML =
+            '<div class="poster">' +
+                '<img src="' + c.portada + '" alt="Portada del ' + c.titulo + '" onerror="this.style.display=\'none\'">' +
+                '<span class="number">' + pad(c.num) + '</span>' +
+            '</div>' +
+            '<div class="card-content">' +
+                '<h3>' + c.titulo + '</h3>' +
+                '<p>' + c.descripcion + '</p>' +
+                '<span class="card-btn">Leer</span>' +
+            '</div>';
+
+        cont.appendChild(a);
+    });
+}
+
+// ---------- LECTOR ----------
+
+function ruta(n) {
+    return capActual.carpeta + 'p' + n + EXTENSION;
+}
+
+function crearPagina(n) {
+    var div = document.createElement('div');
+    div.className = 'page';
+
+    var num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = n;
+    div.appendChild(num);
+
+    var img = document.createElement('img');
+    img.src = ruta(n);
+    img.alt = 'Página ' + n;
+    img.onerror = function () {
+        img.remove();
+        var err = document.createElement('div');
+        err.className = 'error';
+        err.innerHTML = '<b>¡Ups! No encuentro la imagen</b><br>Revisa que exista <code>' + ruta(n) + '</code>';
+        div.appendChild(err);
+    };
+    div.appendChild(img);
+
+    return div;
+}
+
+function dibujarLector() {
+    var total = capActual.total;
+    reader.innerHTML = '';
+
+    if (modoTodo) {
+        for (var i = 1; i <= total; i++) reader.appendChild(crearPagina(i));
+        counter.textContent = total + ' páginas';
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        btnMode.textContent = 'Ver página por página';
+    } else {
+        reader.appendChild(crearPagina(pagina));
+        counter.textContent = 'Página ' + pagina + ' / ' + total;
+        btnPrev.disabled = pagina <= 1;
+        btnNext.disabled = pagina >= total;
+        btnMode.textContent = 'Ver todo seguido';
+        if (pagina < total) new Image().src = ruta(pagina + 1);
     }
-  }, { passive: true });
 
-  document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.id === "slider" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
-    if (!scrim.hidden) {
-      if (e.key === "Escape") closeIndex();
-      return;
+    var botones = thumbs.querySelectorAll('.thumb');
+    for (var j = 0; j < botones.length; j++) {
+        botones[j].classList.toggle('active', !modoTodo && (j + 1) === pagina);
     }
-    if (e.key === "ArrowRight" || e.key === "PageDown") { go(1); }
-    else if (e.key === "ArrowLeft" || e.key === "PageUp") { go(-1); }
-    else if (e.key === "Home") { show(0, -1); }
-    else if (e.key === "End") { show(N - 1, 1); }
-    else if (e.key === "Escape") { if (zoomed) setZoom(false); }
-    else if (e.key === "z" || e.key === "Z") { setZoom(!zoomed); }
-  });
+}
 
-  window.addEventListener("hashchange", function () {
-    var m = /^#pagina-(\d+)$/.exec(location.hash);
-    if (m) {
-      var v = parseInt(m[1], 10) - 1;
-      if (v >= 0 && v < N && v !== idx) show(v, v > idx ? 1 : -1);
+function abrirCapitulo(tem, num) {
+    var lista = CAPITULOS[tem] || [];
+    var cap = null;
+    for (var i = 0; i < lista.length; i++) {
+        if (lista[i].num === num) cap = lista[i];
     }
-  });
+    if (!cap) { location.hash = ''; return; }
 
-  buildIndex();
-  var start = 0;
-  var hm = /^#pagina-(\d+)$/.exec(location.hash);
-  if (hm) {
-    start = parseInt(hm[1], 10) - 1;
-  } else {
-    var saved = parseInt(safeGet("corazon-bosque-pagina") || "1", 10);
-    if (saved > 1) start = saved - 1;
-  }
-  if (!(start >= 0 && start < N)) start = 0;
-  idx = -1;
-  show(start, 1);
-  setTimeout(function () { hint.classList.add("gone"); }, 6000);
-})();
+    capActual = cap;
+    temActual = tem;
+    pagina = 1;
+    modoTodo = false;
+    document.getElementById('tituloCapitulo').textContent = cap.titulo;
+
+    thumbs.innerHTML = '';
+    for (var n = 1; n <= cap.total; n++) {
+        (function (n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'thumb';
+            b.setAttribute('aria-label', 'Ir a la página ' + n);
+            var im = document.createElement('img');
+            im.src = ruta(n);
+            im.alt = '';
+            im.loading = 'lazy';
+            b.appendChild(im);
+            b.addEventListener('click', function () { irPagina(n); });
+            thumbs.appendChild(b);
+        })(n);
+    }
+
+    dibujarLector();
+}
+
+function irPagina(n) {
+    if (!capActual || n < 1 || n > capActual.total) return;
+    pagina = n;
+    modoTodo = false;
+    dibujarLector();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+btnPrev.addEventListener('click', function () { irPagina(pagina - 1); });
+btnNext.addEventListener('click', function () { irPagina(pagina + 1); });
+btnMode.addEventListener('click', function () {
+    modoTodo = !modoTodo;
+    dibujarLector();
+    window.scrollTo(0, 0);
+});
+
+document.addEventListener('keydown', function (e) {
+    if (!vistas.lector.classList.contains('active') || modoTodo) return;
+    if (e.key === 'ArrowLeft')  irPagina(pagina - 1);
+    if (e.key === 'ArrowRight') irPagina(pagina + 1);
+});
+
+var inicioX = null;
+reader.addEventListener('touchstart', function (e) {
+    inicioX = e.touches[0].clientX;
+}, { passive: true });
+reader.addEventListener('touchend', function (e) {
+    if (inicioX === null || modoTodo) return;
+    var dx = e.changedTouches[0].clientX - inicioX;
+    if (Math.abs(dx) > 60) irPagina(dx < 0 ? pagina + 1 : pagina - 1);
+    inicioX = null;
+}, { passive: true });
+
+// ---------- NAVEGACIÓN (usa el # de la dirección) ----------
+//   (nada)        → inicio
+//   #temporada1   → capítulos de la temporada 1
+//   #cap1-1       → lector, temporada 1, capítulo 1
+
+function navegar() {
+    var h = location.hash.replace('#', '');
+    var m;
+
+    if ((m = h.match(/^cap(\d+)-(\d+)$/))) {
+        abrirCapitulo(parseInt(m[1], 10), parseInt(m[2], 10));
+        if (capActual) {
+            var unico = (CAPITULOS[temActual] || []).length === 1;
+            btnBack.href = unico ? '#' : '#temporada' + temActual;
+            btnBack.textContent = unico ? '← Inicio' : '← Capítulos';
+            btnBack.hidden = false;
+            mostrar('lector');
+        }
+    } else if ((m = h.match(/^temporada(\d+)$/))) {
+        var tem = parseInt(m[1], 10);
+        var lista = CAPITULOS[tem] || [];
+
+        // Si la temporada tiene un solo capítulo, se abre directo
+        if (lista.length === 1) {
+            location.replace('#cap' + tem + '-' + lista[0].num);
+            return;
+        }
+
+        dibujarCapitulos(tem);
+        btnBack.href = '#';
+        btnBack.textContent = '← Inicio';
+        btnBack.hidden = false;
+        mostrar('capitulos');
+    } else {
+        btnBack.hidden = true;
+        mostrar('inicio');
+    }
+}
+
+window.addEventListener('hashchange', navegar);
+dibujarTemporadas();
+navegar();
 </script>
 
-</body></html>
+</body>
+</html>
