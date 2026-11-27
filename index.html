@@ -1,0 +1,495 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>El corazón del bosque</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700;800&display=swap">
+<style>
+  /* Concepto: lector a pantalla completa, página sobre fondo negro cálido, controles mínimos abajo */
+  :root {
+    --bg: #0d0b0a;
+    --panel: #1a1512;
+    --line: #2e2722;
+    --fg: #f4ead7;
+    --muted: #ab9f8c;
+    --accent: #f0892b;
+    --accent-ink: #1a0e03;
+    --focus: #ffd37a;
+    --font-display: "Bangers", Impact, "Arial Narrow", sans-serif;
+    --font-ui: "Nunito", "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 520px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    padding-block: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 10px;
+  }
+  .titles { flex: 1; min-width: 0; }
+  .book {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+    color: var(--fg);
+    margin: 0;
+  }
+  .where {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .count {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .count b { color: var(--fg); }
+
+  .icon-btn {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 800;
+  }
+  .icon-btn:hover { border-color: var(--muted); }
+  .icon-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .icon-btn svg { width: 20px; height: 20px; flex: none; }
+
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+  .stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .stage.zoomed {
+    display: block;
+    overflow: auto;
+    cursor: zoom-out;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .stage.zoomed img {
+    width: 210%;
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+  }
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(13, 11, 10, 0.82);
+    color: var(--fg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    white-space: nowrap;
+  }
+  .hint.gone { opacity: 0; }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .nav-btn {
+    width: 52px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .nav-btn svg { width: 24px; height: 24px; }
+  .nav-btn.next { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .slider-wrap { flex: 1; min-width: 0; }
+  #slider { width: 100%; margin: 0; accent-color: var(--accent); height: 28px; }
+
+  /* Índice de páginas */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 20;
+    display: flex;
+  }
+  .drawer {
+    width: min(380px, 100%);
+    height: 100%;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+  .pages {
+    list-style: none;
+    margin: 0;
+    padding: 8px 12px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .page-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px;
+    text-align: left;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .page-item:hover { background: rgba(255, 255, 255, 0.05); }
+  .page-item[aria-current="true"] { border-color: var(--accent); }
+  .page-item img {
+    width: 54px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #000;
+    flex: none;
+  }
+  .page-item .kicker { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+  .page-item .name { display: block; font-weight: 700; margin-top: 2px; }
+
+  @media (max-width: 520px) {
+    .book { font-size: 1.3rem; }
+    .zoom-label { display: none; }
+    .hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint { transition: none; }
+  }
+</style>
+
+<header class="top">
+  <button class="icon-btn" id="menu" type="button" aria-label="Abrir índice de páginas" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="titles">
+    <h1 class="book">El corazón del bosque</h1>
+    <p class="where" id="where"></p>
+  </div>
+  <span class="count" aria-live="polite"><b id="cur">1</b> / <span id="total">7</span></span>
+  <button class="icon-btn" id="zoom" type="button" aria-pressed="false" aria-label="Acercar página">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+    <span class="zoom-label">Acercar</span>
+  </button>
+</header>
+
+<main class="stage" id="stage">
+  <img id="page" alt="" decoding="async">
+  <div class="hint" id="hint">Toca los lados para pasar de página y el centro para acercar</div>
+</main>
+
+<footer class="bottom">
+  <button class="nav-btn" id="prev" type="button" aria-label="Página anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="slider-wrap">
+    <input id="slider" type="range" min="1" max="7" value="1" step="1" aria-label="Ir a la página">
+  </div>
+  <button class="nav-btn next" id="next" type="button" aria-label="Página siguiente">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</footer>
+
+<div class="scrim" id="scrim" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Índice de páginas">
+    <div class="drawer-head">
+      <h2>Páginas</h2>
+      <button class="icon-btn" id="close" type="button" aria-label="Cerrar índice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="pages" id="pages"></ul>
+  </aside>
+</div>
+
+<script>
+(function () {
+  var PAGES = [
+    { src: "pages/p1.jpg", thumb: "thumbs/t1.jpg", kicker: "Capítulo 1 · Escena 1", name: "La promesa en las llamas",
+      alt: "Capítulo 1, escena 1: una familia de zorros pasea por el bosque, huye de un incendio hacia una cueva y la pequeña Foxy queda sola dentro." },
+    { src: "pages/p2.jpg", thumb: "thumbs/t2.jpg", kicker: "Capítulo 1 · Escena 2", name: "Pequeños actos de valor",
+      alt: "Capítulo 1, escena 2: Foxy, ya crecida, salta troncos y descubre un nido con un polluelo demasiado alto para alcanzarlo." },
+    { src: "pages/p3.jpg", thumb: "thumbs/t3.jpg", kicker: "Origen", name: "El aprendiz del bosque",
+      alt: "El origen de Zetuki: de renacuajo aprende de su padre a seguir rastros y leer mapas, y promete cuidar cada vida del bosque." },
+    { src: "pages/p4.jpg", thumb: "thumbs/t4.jpg", kicker: "Capítulo 1 · Escena 3", name: "Un visitante de las estrellas",
+      alt: "Capítulo 1, escena 3: una nave se estrella en el bosque y Zetuki recibe a Gomi, que llega de otro mundo." },
+    { src: "pages/p5.jpg", thumb: "thumbs/t5.jpg", kicker: "Capítulo 1 · Escena 4", name: "Un ruido en el bosque",
+      alt: "Capítulo 1, escena 4: Zetuki y Gomi recorren el bosque y oyen un estruendo. Foxy cae de una escalera junto al nido." },
+    { src: "pages/p6.jpg", thumb: "thumbs/t6.jpg", kicker: "Capítulo 2 · Escena 1", name: "La fuga de Gomi",
+      alt: "Capítulo 2, escena 1: en Gomilandia, Gomi escucha al alcalde, toma la nave de sus padres y despega de noche." },
+    { src: "pages/p7.jpg", thumb: "thumbs/t7.jpg", kicker: "Capítulo 2 · Escena 2", name: "Lluvia de meteoritos",
+      alt: "Capítulo 2, escena 2: Gomi esquiva meteoritos en el espacio y su nave empieza a caer hacia un planeta desconocido." }
+  ];
+  var N = PAGES.length;
+  var idx = 0;
+  var zoomed = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var img = $("page"), stage = $("stage"), where = $("where"), cur = $("cur"), total = $("total");
+  var slider = $("slider"), prev = $("prev"), next = $("next"), zoomBtn = $("zoom");
+  var scrim = $("scrim"), menu = $("menu"), closeBtn = $("close"), list = $("pages"), hint = $("hint");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  total.textContent = N;
+  slider.max = N;
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function preload(i) {
+    if (i < 0 || i >= N) return;
+    var im = new Image();
+    im.src = PAGES[i].src;
+  }
+
+  function setZoom(on) {
+    zoomed = on;
+    stage.classList.toggle("zoomed", on);
+    zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    zoomBtn.setAttribute("aria-label", on ? "Alejar página" : "Acercar página");
+    var label = zoomBtn.querySelector(".zoom-label");
+    if (label) label.textContent = on ? "Alejar" : "Acercar";
+    if (on) {
+      stage.scrollTop = 0;
+      stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+    } else {
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+  }
+
+  function show(i, dir) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var changed = i !== idx;
+    idx = i;
+    var p = PAGES[idx];
+    img.src = p.src;
+    img.alt = p.alt;
+    where.textContent = p.kicker + " · " + p.name;
+    cur.textContent = idx + 1;
+    slider.value = idx + 1;
+    prev.disabled = idx === 0;
+    next.disabled = idx === N - 1;
+    if (zoomed) setZoom(false);
+    if (changed && !reduce && img.animate) {
+      img.animate(
+        [{ opacity: 0, transform: "translateX(" + ((dir || 1) * 28) + "px)" }, { opacity: 1, transform: "none" }],
+        { duration: 220, easing: "ease-out" }
+      );
+    }
+    preload(idx + 1);
+    preload(idx - 1);
+    var items = list.querySelectorAll(".page-item");
+    for (var k = 0; k < items.length; k++) {
+      if (k === idx) items[k].setAttribute("aria-current", "true");
+      else items[k].removeAttribute("aria-current");
+    }
+    safeSet("corazon-bosque-pagina", String(idx + 1));
+    var h = "#pagina-" + (idx + 1);
+    if (location.hash !== h) {
+      try { history.replaceState(null, "", h); } catch (e) { location.hash = h; }
+    }
+  }
+
+  function go(delta) { show(idx + delta, delta); }
+
+  function buildIndex() {
+    PAGES.forEach(function (p, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "page-item";
+      var t = document.createElement("img");
+      t.src = p.thumb;
+      t.alt = "";
+      t.width = 54;
+      t.height = 72;
+      var box = document.createElement("span");
+      var k = document.createElement("span");
+      k.className = "kicker";
+      k.textContent = p.kicker;
+      var n = document.createElement("span");
+      n.className = "name";
+      n.textContent = p.name;
+      box.appendChild(k);
+      box.appendChild(n);
+      b.appendChild(t);
+      b.appendChild(box);
+      b.addEventListener("click", function () {
+        var d = i >= idx ? 1 : -1;
+        closeIndex();
+        show(i, d);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  function openIndex() {
+    scrim.hidden = false;
+    menu.setAttribute("aria-expanded", "true");
+    var c = list.querySelector('[aria-current="true"]');
+    if (c) c.focus();
+  }
+  function closeIndex() {
+    scrim.hidden = true;
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+  }
+
+  menu.addEventListener("click", openIndex);
+  closeBtn.addEventListener("click", closeIndex);
+  scrim.addEventListener("click", function (e) { if (e.target === scrim) closeIndex(); });
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  slider.addEventListener("input", function () {
+    var v = parseInt(slider.value, 10) - 1;
+    show(v, v >= idx ? 1 : -1);
+  });
+  zoomBtn.addEventListener("click", function () { setZoom(!zoomed); });
+
+  stage.addEventListener("click", function (e) {
+    hint.classList.add("gone");
+    if (zoomed) { setZoom(false); return; }
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    if (x < 0.3) go(-1);
+    else if (x > 0.7) go(1);
+    else setZoom(true);
+  });
+
+  var sx = 0, sy = 0, tracking = false;
+  stage.addEventListener("touchstart", function (e) {
+    if (zoomed || e.touches.length !== 1) { tracking = false; return; }
+    tracking = true;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dy) < 70) {
+      hint.classList.add("gone");
+      go(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "slider" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    if (!scrim.hidden) {
+      if (e.key === "Escape") closeIndex();
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "PageDown") { go(1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { go(-1); }
+    else if (e.key === "Home") { show(0, -1); }
+    else if (e.key === "End") { show(N - 1, 1); }
+    else if (e.key === "Escape") { if (zoomed) setZoom(false); }
+    else if (e.key === "z" || e.key === "Z") { setZoom(!zoomed); }
+  });
+
+  window.addEventListener("hashchange", function () {
+    var m = /^#pagina-(\d+)$/.exec(location.hash);
+    if (m) {
+      var v = parseInt(m[1], 10) - 1;
+      if (v >= 0 && v < N && v !== idx) show(v, v > idx ? 1 : -1);
+    }
+  });
+
+  buildIndex();
+  var start = 0;
+  var hm = /^#pagina-(\d+)$/.exec(location.hash);
+  if (hm) {
+    start = parseInt(hm[1], 10) - 1;
+  } else {
+    var saved = parseInt(safeGet("corazon-bosque-pagina") || "1", 10);
+    if (saved > 1) start = saved - 1;
+  }
+  if (!(start >= 0 && start < N)) start = 0;
+  idx = -1;
+  show(start, 1);
+  setTimeout(function () { hint.classList.add("gone"); }, 6000);
+})();
+</script>
+
+</body></html>
