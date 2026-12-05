@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El corazón del bosque</title>
+<title>GP & IMY Comic</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 
@@ -18,9 +18,7 @@
     --sky: #bfe3ff;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -35,14 +33,8 @@ body {
     background-size: 16px 16px;
 }
 
-.view {
-    display: none;
-    flex: 1;
-}
-
-.view.active {
-    display: block;
-}
+.view { display: none; flex: 1; }
+.view.active { display: block; }
 
 /* ---------- CABECERA Y PIE ---------- */
 
@@ -75,13 +67,8 @@ header {
     transition: transform .15s;
 }
 
-.back:hover {
-    transform: rotate(-3deg) scale(1.05);
-}
-
-.back[hidden] {
-    display: none;
-}
+.back:hover { transform: rotate(-3deg) scale(1.05); }
+.back[hidden] { display: none; }
 
 footer {
     background: var(--ink);
@@ -129,29 +116,39 @@ footer {
     cursor: not-allowed;
 }
 
-.btn-big   { font-size: 1.5rem; padding: 12px 26px; margin-top: 18px; }
-.btn-ctrl  { font-size: 1.3rem; padding: 8px 22px; box-shadow: 5px 5px 0 var(--ink); }
-.btn-blue  { background: var(--blue); color: #fff; }
+.btn-ctrl { font-size: 1.3rem; padding: 8px 22px; box-shadow: 5px 5px 0 var(--ink); }
+.btn-blue { background: var(--blue); color: #fff; }
 
-/* ---------- INICIO ---------- */
+/* ---------- INICIO: PANTALLA DE TÍTULO ---------- */
+/* Para poner tu propia imagen de fondo, guárdala como fondo/inicio.jpg */
 
-.hero {
-    padding: 40px 5% 30px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 28px;
+.title-screen {
+    position: relative;
+    min-height: calc(100vh - 72px);
+    display: flex;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 50px 8%;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 72% 45%, rgba(255, 255, 255, .45), transparent 55%),
+        url('fondo/inicio.jpg') center / cover,
+        var(--yellow);
 }
 
-.hero-content {
-    background: var(--paper);
-    border: 5px solid var(--ink);
-    box-shadow: 10px 10px 0 var(--ink);
-    padding: 30px;
-    transform: rotate(-1deg);
+.title-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(230, 57, 70, .35) 2px, transparent 2.5px);
+    background-size: 16px 16px;
+    pointer-events: none;
 }
+
+.title-screen > * { position: relative; }
+
+.title-logo { max-width: 560px; transform: rotate(-3deg); }
 
 .tag {
     display: inline-block;
@@ -159,60 +156,110 @@ footer {
     background: var(--blue);
     color: #fff;
     border: 3px solid var(--ink);
-    padding: 3px 12px;
+    padding: 3px 14px;
     letter-spacing: 1.5px;
     transform: rotate(-2deg);
-    margin-bottom: 8px;
 }
 
-.hero h1 {
+.title-logo h1 {
     font-family: 'Bangers', cursive;
     font-weight: 400;
-    font-size: clamp(2.6rem, 6vw, 4.8rem);
-    line-height: 1;
-    margin: 10px 0 14px;
-    color: var(--red);
-    text-shadow: 3px 3px 0 var(--ink);
-    -webkit-text-stroke: 1px var(--ink);
-    letter-spacing: 2px;
-}
-
-.hero p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0 0 6px;
-}
-
-.hero-art {
-    border: 5px solid var(--ink);
-    box-shadow: 10px 10px 0 var(--ink);
-    background: var(--sky);
-    transform: rotate(2deg);
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    position: relative;
-}
-
-.hero-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.burst {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    font-family: 'Bangers', cursive;
-    font-size: 1.3rem;
-    letter-spacing: 1px;
+    font-size: clamp(3.4rem, 10vw, 7.5rem);
+    line-height: .95;
+    margin: 14px 0 10px;
     color: #fff;
-    background: var(--red);
+    letter-spacing: 3px;
+    text-shadow: 4px 4px 0 var(--red), 8px 8px 0 var(--ink);
+    -webkit-text-stroke: 2px var(--ink);
+}
+
+.title-logo p {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--ink);
+}
+
+/* Redes sociales */
+.social { display: flex; gap: 12px; margin-top: 22px; }
+
+.social a {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
     border: 4px solid var(--ink);
-    padding: 8px 14px;
-    transform: rotate(8deg);
-    z-index: 2;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .15s, box-shadow .15s, background .15s, color .15s;
+}
+
+.social a:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--red);
+    color: #fff;
+}
+
+.social a:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.social svg { width: 28px; height: 28px; }
+
+.menu { width: min(420px, 100%); }
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 18px;
+    border-bottom: 4px solid var(--ink);
+}
+
+.menu-item {
+    position: relative;
+    display: block;
+    padding: 8px 28px 8px 60px;
+    text-align: right;
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+a.menu-item:hover,
+a.menu-item:focus-visible {
+    outline: none;
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--ink);
+    background: linear-gradient(90deg, transparent, var(--red));
+}
+
+a.menu-item:hover::before,
+a.menu-item:focus-visible::before {
+    content: "◆";
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink);
+    font-size: 1.4rem;
+}
+
+.menu-item small {
+    display: block;
+    font-family: 'Comic Neue', sans-serif;
+    font-size: .9rem;
+    letter-spacing: 0;
+    color: inherit;
+}
+
+span.menu-item { opacity: .5; cursor: not-allowed; }
+
+.menu-hint {
+    margin: 12px 28px 0 0;
+    text-align: right;
+    font-size: .95rem;
+    color: var(--ink);
 }
 
 /* ---------- TÍTULOS DE SECCIÓN ---------- */
@@ -220,7 +267,7 @@ footer {
 .wrap {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 5% 70px;
+    padding: 30px 5% 70px;
 }
 
 .section-title {
@@ -252,9 +299,7 @@ footer {
     gap: 28px;
 }
 
-.grid.chapters {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-}
+.grid.chapters { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 .card {
     background: var(--paper);
@@ -269,10 +314,7 @@ footer {
 
 .card:nth-child(odd)  { transform: rotate(-1deg); }
 .card:nth-child(even) { transform: rotate(1deg); }
-
-a.card:hover {
-    transform: rotate(0deg) translateY(-6px);
-}
+a.card:hover { transform: rotate(0deg) translateY(-6px); }
 
 .poster {
     position: relative;
@@ -284,12 +326,7 @@ a.card:hover {
     overflow: hidden;
 }
 
-.poster img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .number {
     position: absolute;
@@ -304,12 +341,7 @@ a.card:hover {
     transform: rotate(-4deg);
 }
 
-.card-content {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
+.card-content { padding: 14px; display: flex; flex-direction: column; flex: 1; }
 
 .card-content h3 {
     font-family: 'Bangers', cursive;
@@ -319,20 +351,9 @@ a.card:hover {
     margin: 6px 0;
 }
 
-.card-content p {
-    font-size: .95rem;
-    line-height: 1.45;
-    margin: 0 0 14px;
-    flex: 1;
-}
+.card-content p { font-size: .95rem; line-height: 1.45; margin: 0 0 14px; flex: 1; }
 
-.status {
-    align-self: flex-start;
-    font-size: .78rem;
-    padding: 3px 10px;
-    border: 3px solid var(--ink);
-}
-
+.status { align-self: flex-start; font-size: .78rem; padding: 3px 10px; border: 3px solid var(--ink); }
 .available   { background: var(--blue); color: #fff; }
 .unavailable { background: #ddd; color: #444; }
 
@@ -349,19 +370,11 @@ a.card:hover {
     box-shadow: 4px 4px 0 var(--ink);
 }
 
-.card-btn.disabled {
-    background: #e4e4e4;
-    color: #777;
-    box-shadow: none;
-    border-style: dashed;
-}
+.card-btn.disabled { background: #e4e4e4; color: #777; box-shadow: none; border-style: dashed; }
 
 /* ---------- LECTOR ---------- */
 
-.title-box {
-    text-align: center;
-    padding: 26px 5% 10px;
-}
+.title-box { text-align: center; padding: 26px 5% 10px; }
 
 .title-box h2 {
     display: inline-block;
@@ -396,11 +409,7 @@ a.card:hover {
     text-align: center;
 }
 
-.reader {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 10px 5% 20px;
-}
+.reader { max-width: 900px; margin: 0 auto; padding: 10px 5% 20px; }
 
 .page {
     background: var(--paper);
@@ -411,11 +420,7 @@ a.card:hover {
     min-height: 200px;
 }
 
-.page img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
+.page img { width: 100%; height: auto; display: block; }
 
 .page .num {
     position: absolute;
@@ -431,27 +436,10 @@ a.card:hover {
     z-index: 2;
 }
 
-.error {
-    padding: 40px 20px;
-    text-align: center;
-    font-size: 1.1rem;
-    line-height: 1.5;
-}
+.error { padding: 40px 20px; text-align: center; font-size: 1.1rem; line-height: 1.5; }
+.error b { font-family: 'Bangers', cursive; font-size: 1.5rem; color: var(--red); letter-spacing: 1px; }
 
-.error b {
-    font-family: 'Bangers', cursive;
-    font-size: 1.5rem;
-    color: var(--red);
-    letter-spacing: 1px;
-}
-
-.thumbs {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 0 5% 40px;
-}
+.thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 0 5% 40px; }
 
 .thumb {
     width: 64px;
@@ -465,21 +453,9 @@ a.card:hover {
     transition: transform .15s;
 }
 
-.thumb:hover {
-    transform: translateY(-4px);
-}
-
-.thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.thumb.active {
-    border-color: var(--red);
-    box-shadow: 3px 3px 0 var(--red);
-}
+.thumb:hover { transform: translateY(-4px); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.active { border-color: var(--red); box-shadow: 3px 3px 0 var(--red); }
 
 /* ---------- RESPONSIVE ---------- */
 
@@ -488,14 +464,17 @@ a.card:hover {
 }
 
 @media (max-width: 800px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-art { order: -1; aspect-ratio: 16 / 9; }
+    .title-screen { flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 6%; }
+    .title-logo { transform: rotate(-2deg); }
+    .menu { width: 100%; }
+    .menu-item { text-align: left; padding: 8px 12px 8px 44px; font-size: 1.7rem; }
+    a.menu-item:hover::before,
+    a.menu-item:focus-visible::before { left: 14px; }
+    .menu-hint { text-align: left; margin-left: 12px; }
 }
 
 @media (max-width: 650px) {
     .logo { font-size: 1.1rem; }
-    .hero { padding: 28px 5% 20px; }
-    .hero-content { padding: 20px; }
     .grid,
     .grid.chapters { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card-content { padding: 10px; }
@@ -521,44 +500,47 @@ a.card:hover {
 <body>
 
 <header>
-    <a class="logo" href="#">EL CORAZÓN DEL BOSQUE</a>
+    <a class="logo" href="#">GP & IMY Comic</a>
     <a class="back" id="btnBack" href="#" hidden>← Volver</a>
 </header>
 
-<!-- ============ VISTA 1: INICIO ============ -->
+<!-- ============ VISTA 1: INICIO (pantalla de título) ============ -->
 <div class="view" id="vista-inicio">
+    <section class="title-screen">
+        <div class="title-logo">
+            <span class="tag">Historias alternas</span>
+            <h1>GP & IMY Comic</h1>
+            <p>Elige una historia y entra a su universo.</p>
 
-    <section class="hero">
-        <div class="hero-content">
-            <span class="tag">Una historia de aventuras</span>
-            <h1>El corazón del bosque</h1>
-            <p>
-                En lo profundo de un bosque lleno de misterios,
-                diferentes vidas se cruzan, nacen amistades,
-                surgen peligros y secretos que cambiarán
-                el destino de todos.
-            </p>
-            <a href="#temporada1" class="btn btn-big">¡Leer temporada 1!</a>
+            <div class="social">
+                <!-- Cambia el link de abajo por el de tu Instagram -->
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4.2"></circle>
+                        <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </a>
+            </div>
         </div>
 
-        <div class="hero-art">
-            <span class="burst">¡NUEVO!</span>
-            <img src="portadas/temporada1.jpg" alt="Portada de la temporada 1"
-                 onerror="this.style.display='none'">
-        </div>
+        <nav class="menu" aria-label="Historias">
+            <ul id="menuHistorias"></ul>
+            <p class="menu-hint">Elige una historia</p>
+        </nav>
     </section>
+</div>
 
+<!-- ============ VISTA 2: TEMPORADAS DE UNA HISTORIA ============ -->
+<div class="view" id="vista-temporadas">
     <main class="wrap">
-        <h2 class="section-title">Las temporadas</h2>
-        <p class="section-description">
-            Explora las aventuras del corazón del bosque.
-            Siete temporadas, un universo de historias.
-        </p>
+        <h2 class="section-title" id="tituloHistoria">Historia</h2>
+        <p class="section-description" id="descHistoria"></p>
         <section class="grid" id="listaTemporadas"></section>
     </main>
 </div>
 
-<!-- ============ VISTA 2: CAPÍTULOS ============ -->
+<!-- ============ VISTA 3: CAPÍTULOS ============ -->
 <div class="view" id="vista-capitulos">
     <main class="wrap">
         <h2 class="section-title" id="tituloTemporada">Temporada 1</h2>
@@ -567,7 +549,7 @@ a.card:hover {
     </main>
 </div>
 
-<!-- ============ VISTA 3: LECTOR ============ -->
+<!-- ============ VISTA 4: LECTOR ============ -->
 <div class="view" id="vista-lector">
     <div class="title-box">
         <h2 id="tituloCapitulo">Capítulo 1</h2>
@@ -585,48 +567,58 @@ a.card:hover {
 </div>
 
 <footer>
-    EL CORAZÓN DEL BOSQUE · UN UNIVERSO DE HISTORIAS
+    GP & IMY COMIC · HISTORIAS ALTERNAS
 </footer>
 
 <script>
 // =====================================================
-//  CONFIGURACIÓN: aquí editas tus temporadas y capítulos
+//  CONFIGURACIÓN: aquí editas tus historias, temporadas y capítulos
 // =====================================================
 
 var EXTENSION = '.jpg';
 
-// Temporadas. Solo la 1 está disponible por ahora.
-var TEMPORADAS = [
-    { num: 1, disponible: true,  portada: 'portadas/temporada1.jpg',
-      texto: 'Descubre el comienzo de las aventuras que darán vida a este universo.' },
-    { num: 2, disponible: false, portada: 'portadas/temporada2.jpg',
-      texto: 'Una nueva aventura está siendo preparada. Pronto descubrirás lo que viene.' },
-    { num: 3, disponible: false, portada: 'portadas/temporada3.jpg',
-      texto: 'Nuevos acontecimientos esperan. Esta temporada aún está en construcción.' },
-    { num: 4, disponible: false, portada: 'portadas/temporada4.jpg',
-      texto: 'Estamos trabajando para traer una nueva parte de la historia.' },
-    { num: 5, disponible: false, portada: 'portadas/temporada5.jpg',
-      texto: 'Una historia que aún está por escribirse. Próximamente.' },
-    { num: 6, disponible: false, portada: 'portadas/temporada6.jpg',
-      texto: 'Los próximos capítulos de este universo están siendo desarrollados.' },
-    { num: 7, disponible: false, portada: 'portadas/temporada7.jpg',
-      texto: 'La última temporada de este universo. Aún estamos trabajando en ella.' }
+// Cada historia tiene sus propias temporadas.
+// disponible: true  → se puede abrir desde el menú del inicio.
+// disponible: false → aparece apagada con la etiqueta "Próximamente".
+var HISTORIAS = [
+    {
+        id: 1,
+        titulo: 'El corazón del bosque',
+        subtitulo: 'Siete temporadas',
+        descripcion: 'En lo profundo de un bosque lleno de misterios, diferentes vidas se cruzan, nacen amistades, surgen peligros y secretos que cambiarán el destino de todos.',
+        disponible: true,
+        temporadas: [
+            { num: 1, disponible: true, portada: 'portadas/temporada1.jpg',
+              texto: 'Descubre el comienzo de las aventuras que darán vida a este universo.',
+              capitulos: [
+                  { num: 1, titulo: 'Capítulo 1', descripcion: 'El comienzo de la aventura.',
+                    portada: 'capitulos/p1.jpg', carpeta: 'capitulos/', total: 10 }
+              ] },
+            { num: 2, disponible: false, portada: 'portadas/temporada2.jpg',
+              texto: 'Una nueva aventura está siendo preparada. Pronto descubrirás lo que viene.' },
+            { num: 3, disponible: false, portada: 'portadas/temporada3.jpg',
+              texto: 'Nuevos acontecimientos esperan. Esta temporada aún está en construcción.' },
+            { num: 4, disponible: false, portada: 'portadas/temporada4.jpg',
+              texto: 'Estamos trabajando para traer una nueva parte de la historia.' },
+            { num: 5, disponible: false, portada: 'portadas/temporada5.jpg',
+              texto: 'Una historia que aún está por escribirse. Próximamente.' },
+            { num: 6, disponible: false, portada: 'portadas/temporada6.jpg',
+              texto: 'Los próximos capítulos de este universo están siendo desarrollados.' },
+            { num: 7, disponible: false, portada: 'portadas/temporada7.jpg',
+              texto: 'La última temporada de este universo. Aún estamos trabajando en ella.' }
+        ]
+    },
+    { id: 2, titulo: 'Historia 2', disponible: false },
+    { id: 3, titulo: 'Historia 3', disponible: false }
 ];
-
-// Capítulos de cada temporada. "carpeta" tiene p1.jpg, p2.jpg... y "total" es el número de páginas.
-var CAPITULOS = {
-    1: [
-        { num: 1, titulo: 'Capítulo 1', descripcion: 'El comienzo de la aventura.',
-          portada: 'capitulos/p1.jpg', carpeta: 'capitulos/', total: 10 }
-    ]
-};
 
 // =====================================================
 
 var vistas = {
-    inicio:    document.getElementById('vista-inicio'),
-    capitulos: document.getElementById('vista-capitulos'),
-    lector:    document.getElementById('vista-lector')
+    inicio:     document.getElementById('vista-inicio'),
+    temporadas: document.getElementById('vista-temporadas'),
+    capitulos:  document.getElementById('vista-capitulos'),
+    lector:     document.getElementById('vista-lector')
 };
 
 var btnBack = document.getElementById('btnBack');
@@ -637,30 +629,63 @@ var btnPrev = document.getElementById('prev');
 var btnNext = document.getElementById('next');
 var btnMode = document.getElementById('mode');
 
-var capActual = null;   // capítulo que se está leyendo
-var temActual = 1;
+var capActual = null;
 var pagina = 1;
 var modoTodo = false;
 
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 
-function mostrar(nombre) {
-    for (var k in vistas) {
-        vistas[k].classList.toggle('active', k === nombre);
+function buscar(lista, num, campo) {
+    for (var i = 0; i < (lista || []).length; i++) {
+        if (lista[i][campo || 'num'] === num) return lista[i];
     }
+    return null;
+}
+
+function mostrar(nombre) {
+    for (var k in vistas) vistas[k].classList.toggle('active', k === nombre);
     window.scrollTo(0, 0);
 }
 
-// ---------- INICIO ----------
+function volver(href, texto) {
+    btnBack.href = href;
+    btnBack.textContent = texto;
+    btnBack.hidden = false;
+}
 
-function dibujarTemporadas() {
+// ---------- INICIO: MENÚ DE HISTORIAS ----------
+
+function dibujarMenu() {
+    var ul = document.getElementById('menuHistorias');
+    ul.innerHTML = '';
+
+    HISTORIAS.forEach(function (h) {
+        var li = document.createElement('li');
+        var el = document.createElement(h.disponible ? 'a' : 'span');
+        el.className = 'menu-item';
+        if (h.disponible) el.href = '#h' + h.id;
+
+        el.innerHTML = h.titulo +
+            '<small>' + (h.disponible ? (h.subtitulo || '') : 'Próximamente') + '</small>';
+
+        li.appendChild(el);
+        ul.appendChild(li);
+    });
+}
+
+// ---------- TEMPORADAS ----------
+
+function dibujarTemporadas(h) {
+    document.getElementById('tituloHistoria').textContent = h.titulo;
+    document.getElementById('descHistoria').textContent = h.descripcion || '';
+
     var cont = document.getElementById('listaTemporadas');
     cont.innerHTML = '';
 
-    TEMPORADAS.forEach(function (t) {
+    (h.temporadas || []).forEach(function (t) {
         var el = document.createElement(t.disponible ? 'a' : 'article');
         el.className = 'card';
-        if (t.disponible) el.href = '#temporada' + t.num;
+        if (t.disponible) el.href = '#h' + h.id + '-t' + t.num;
 
         el.innerHTML =
             '<div class="poster">' +
@@ -682,17 +707,16 @@ function dibujarTemporadas() {
 
 // ---------- CAPÍTULOS ----------
 
-function dibujarCapitulos(tem) {
-    temActual = tem;
-    document.getElementById('tituloTemporada').textContent = 'Temporada ' + tem;
+function dibujarCapitulos(h, t) {
+    document.getElementById('tituloTemporada').textContent = h.titulo + ' · Temporada ' + t.num;
 
     var cont = document.getElementById('listaCapitulos');
     cont.innerHTML = '';
 
-    (CAPITULOS[tem] || []).forEach(function (c) {
+    (t.capitulos || []).forEach(function (c) {
         var a = document.createElement('a');
         a.className = 'card';
-        a.href = '#cap' + tem + '-' + c.num;
+        a.href = '#h' + h.id + '-t' + t.num + '-c' + c.num;
 
         a.innerHTML =
             '<div class="poster">' +
@@ -711,9 +735,7 @@ function dibujarCapitulos(tem) {
 
 // ---------- LECTOR ----------
 
-function ruta(n) {
-    return capActual.carpeta + 'p' + n + EXTENSION;
-}
+function ruta(n) { return capActual.carpeta + 'p' + n + EXTENSION; }
 
 function crearPagina(n) {
     var div = document.createElement('div');
@@ -764,16 +786,8 @@ function dibujarLector() {
     }
 }
 
-function abrirCapitulo(tem, num) {
-    var lista = CAPITULOS[tem] || [];
-    var cap = null;
-    for (var i = 0; i < lista.length; i++) {
-        if (lista[i].num === num) cap = lista[i];
-    }
-    if (!cap) { location.hash = ''; return; }
-
+function abrirCapitulo(cap) {
     capActual = cap;
-    temActual = tem;
     pagina = 1;
     modoTodo = false;
     document.getElementById('tituloCapitulo').textContent = cap.titulo;
@@ -815,9 +829,24 @@ btnMode.addEventListener('click', function () {
 });
 
 document.addEventListener('keydown', function (e) {
-    if (!vistas.lector.classList.contains('active') || modoTodo) return;
-    if (e.key === 'ArrowLeft')  irPagina(pagina - 1);
-    if (e.key === 'ArrowRight') irPagina(pagina + 1);
+    // Lector: flechas izquierda y derecha cambian de página
+    if (vistas.lector.classList.contains('active') && !modoTodo) {
+        if (e.key === 'ArrowLeft')  irPagina(pagina - 1);
+        if (e.key === 'ArrowRight') irPagina(pagina + 1);
+        return;
+    }
+
+    // Inicio: flechas arriba y abajo se mueven por el menú
+    if (vistas.inicio.classList.contains('active') &&
+        (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        var items = document.querySelectorAll('a.menu-item');
+        if (!items.length) return;
+        var pos = Array.prototype.indexOf.call(items, document.activeElement);
+        pos = e.key === 'ArrowDown' ? (pos + 1) % items.length
+                                    : (pos <= 0 ? items.length - 1 : pos - 1);
+        items[pos].focus();
+        e.preventDefault();
+    }
 });
 
 var inicioX = null;
@@ -832,46 +861,57 @@ reader.addEventListener('touchend', function (e) {
 }, { passive: true });
 
 // ---------- NAVEGACIÓN (usa el # de la dirección) ----------
-//   (nada)        → inicio
-//   #temporada1   → capítulos de la temporada 1
-//   #cap1-1       → lector, temporada 1, capítulo 1
+//   (nada)        → inicio (menú de historias)
+//   #h1           → temporadas de la historia 1
+//   #h1-t1        → capítulos de la temporada 1
+//   #h1-t1-c1     → lector
 
 function navegar() {
-    var h = location.hash.replace('#', '');
-    var m;
+    var hash = location.hash.replace('#', '');
+    var m, h, t, c;
 
-    if ((m = h.match(/^cap(\d+)-(\d+)$/))) {
-        abrirCapitulo(parseInt(m[1], 10), parseInt(m[2], 10));
-        if (capActual) {
-            var unico = (CAPITULOS[temActual] || []).length === 1;
-            btnBack.href = unico ? '#' : '#temporada' + temActual;
-            btnBack.textContent = unico ? '← Inicio' : '← Capítulos';
-            btnBack.hidden = false;
+    if ((m = hash.match(/^h(\d+)-t(\d+)-c(\d+)$/))) {
+        h = buscar(HISTORIAS, +m[1], 'id');
+        t = h && buscar(h.temporadas, +m[2]);
+        c = t && buscar(t.capitulos, +m[3]);
+        if (c) {
+            abrirCapitulo(c);
+            var unico = t.capitulos.length === 1;
+            if (unico) volver('#h' + h.id, '← Temporadas');
+            else volver('#h' + h.id + '-t' + t.num, '← Capítulos');
             mostrar('lector');
-        }
-    } else if ((m = h.match(/^temporada(\d+)$/))) {
-        var tem = parseInt(m[1], 10);
-        var lista = CAPITULOS[tem] || [];
-
-        // Si la temporada tiene un solo capítulo, se abre directo
-        if (lista.length === 1) {
-            location.replace('#cap' + tem + '-' + lista[0].num);
             return;
         }
-
-        dibujarCapitulos(tem);
-        btnBack.href = '#';
-        btnBack.textContent = '← Inicio';
-        btnBack.hidden = false;
-        mostrar('capitulos');
-    } else {
-        btnBack.hidden = true;
-        mostrar('inicio');
+    } else if ((m = hash.match(/^h(\d+)-t(\d+)$/))) {
+        h = buscar(HISTORIAS, +m[1], 'id');
+        t = h && buscar(h.temporadas, +m[2]);
+        if (t && t.capitulos) {
+            // Si la temporada tiene un solo capítulo, se abre directo
+            if (t.capitulos.length === 1) {
+                location.replace('#h' + h.id + '-t' + t.num + '-c' + t.capitulos[0].num);
+                return;
+            }
+            dibujarCapitulos(h, t);
+            volver('#h' + h.id, '← Temporadas');
+            mostrar('capitulos');
+            return;
+        }
+    } else if ((m = hash.match(/^h(\d+)$/))) {
+        h = buscar(HISTORIAS, +m[1], 'id');
+        if (h && h.temporadas) {
+            dibujarTemporadas(h);
+            volver('#', '← Inicio');
+            mostrar('temporadas');
+            return;
+        }
     }
+
+    btnBack.hidden = true;
+    mostrar('inicio');
 }
 
 window.addEventListener('hashchange', navegar);
-dibujarTemporadas();
+dibujarMenu();
 navegar();
 </script>
 
